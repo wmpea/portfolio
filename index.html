@@ -96,20 +96,44 @@
     color: var(--ink-soft);
     font-size: 1.08rem;
   }
-  .posts { margin-top: 26px; }
-  .posts p { font-weight: 500; }
-  .posts ul {
-    list-style: none;
-    margin-top: 12px;
+  .posts { margin-top: 34px; }
+  .posts > p { font-weight: 500; }
+
+  /* article cards */
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
   }
-  .posts li {
-    padding: 10px 0;
+  .article {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .article:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(28, 26, 38, 0.10); }
+  .article img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    background: var(--ground-deep);
     border-bottom: 1px solid var(--line);
-    max-width: 58ch;
   }
-  .posts li:last-child { border-bottom: none; }
-  .posts a { text-decoration: none; font-weight: 500; }
-  .posts a:hover { text-decoration: underline; }
+  .article span {
+    display: block;
+    padding: 12px 14px 14px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
 
   /* ---------- sections ---------- */
   section { padding: 64px 0; border-top: 1px solid var(--line); }
@@ -125,145 +149,47 @@
     color: var(--ink-soft);
   }
 
-  /* story cards */
-  .stories {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 36px;
-  }
-  .story {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--card);
-  }
-  .story .art {
-    aspect-ratio: 4 / 3;
-    background-size: cover;
-    background-position: center;
-  }
-  .art-bellstation { background-image: url('images/bellstation.jpg'); background-color: #4a6fa5; }
-  .art-fmeo        { background-image: url('images/fmeo.jpg'); background-color: #a8893a; }
-  .art-palehorse   { background-image: url('images/palehorse.jpg'); background-color: #9a8fd4; }
-  .story .meta { padding: 16px 18px 20px; }
-  .story h3 {
-    font-family: 'Gloock', serif;
-    font-weight: 400;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-  }
-  .story p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
-
-  /* midjourney strip */
-  .strip {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 8px;
-    margin-top: 32px;
-  }
-  .strip .chip {
-    aspect-ratio: 3 / 4;
-    border-radius: 6px;
-    overflow: hidden;
-    background-size: cover;
-    background-position: center;
-    transition: transform 0.2s ease;
-  }
-  .strip .chip:hover { transform: translateY(-4px); }
-  .sw-glintsomes { background-image: url('images/glintsomes.jpg'); background-color: #b86b2e; }
-  .sw-conctos    { background-image: url('images/conctos.jpg'); background-color: #4a6fa5; }
-  .sw-metas      { background-image: url('images/metas.jpg'); background-color: #a8893a; }
-  .sw-swags      { background-image: url('images/swags.jpg'); background-color: #c76b9e; }
-  .sw-noons      { background-image: url('images/noons.jpg'); background-color: #f0d9a8; }
-  .sw-phreaks    { background-image: url('images/phreaks.jpg'); background-color: #e63956; }
-  .sw-froods     { background-image: url('images/froods.jpg'); background-color: #5aa87a; }
-  .sw-coids      { background-image: url('images/coids.jpg'); background-color: #9a8fd4; }
-
-  /* style index cards — second sample per recipe, new images */
-  .index-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 36px;
-  }
-  .recipe {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--card);
-  }
-  .recipe .swatch {
-    aspect-ratio: 3 / 4;
-    background-size: cover;
-    background-position: center;
-  }
-  .recipe .meta { padding: 14px 16px 16px; }
-  .recipe .meta .mono { color: var(--accent); display: block; }
-  .recipe .meta p { color: var(--ink-soft); font-size: 0.88rem; margin-top: 6px; line-height: 1.45; }
-  .swb-glintsomes { background-image: url('images/glintsomes-b.jpg'); background-color: #b86b2e; }
-  .swb-conctos    { background-image: url('images/conctos-b.jpg'); background-color: #4a6fa5; }
-  .swb-metas      { background-image: url('images/metas-b.jpg'); background-color: #a8893a; }
-  .swb-swags      { background-image: url('images/swags-b.jpg'); background-color: #c76b9e; }
-  .swb-noons      { background-image: url('images/noons-b.jpg'); background-color: #f0d9a8; }
-  .swb-phreaks    { background-image: url('images/phreaks-b.jpg'); background-color: #e63956; }
-  .swb-froods     { background-image: url('images/froods-b.jpg'); background-color: #5aa87a; }
-  .swb-coids      { background-image: url('images/coids-b.jpg'); background-color: #9a8fd4; }
-
-  .commission-note {
+  /* feature card */
+  .feature {
     margin-top: 32px;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--card);
-    padding: 26px 28px;
-    max-width: 64ch;
-  }
-  .commission-note .mono { color: var(--accent); display: block; margin-bottom: 10px; }
-  .commission-note p { color: var(--ink-soft); }
-  .commission-note .addr {
-    margin-top: 16px;
-    background: var(--ground-deep);
-    border: 1px dashed var(--line);
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-
-  /* arcade */
-  .arcade {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 36px;
-  }
-  .game {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
     background: var(--card);
-    color: var(--ink);
-    text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .game:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(28, 26, 38, 0.10); }
-  .game .shot {
+  .feature img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 2 / 1;
     object-fit: cover;
-    background: var(--ground-deep);
+    background: #16200f;
     border-bottom: 1px solid var(--line);
   }
-  .game .meta { padding: 16px 18px 20px; }
-  .game h3 {
+  .feature .meta { padding: 26px 30px 30px; }
+  .feature h3 {
     font-family: 'Gloock', serif;
     font-weight: 400;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.1;
+    margin-bottom: 10px;
   }
-  .game p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
-  .game .play { display: inline-block; margin-top: 12px; color: var(--accent); }
+  .feature .about { color: var(--ink-soft); }
+  .feature .parts {
+    list-style: none;
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .feature .parts .mono { color: var(--accent); display: block; margin-bottom: 4px; }
+  .feature .parts h4 {
+    font-family: 'Gloock', serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+  .feature .parts p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
 
   footer {
     border-top: 1px solid var(--line);
@@ -278,15 +204,12 @@
   }
 
   @media (max-width: 860px) {
-    .stories { grid-template-columns: 1fr; }
-    .strip { grid-template-columns: repeat(4, 1fr); }
-    .index-grid { grid-template-columns: repeat(2, 1fr); }
+    .articles { grid-template-columns: repeat(2, 1fr); }
+    .feature .parts { grid-template-columns: 1fr; gap: 16px; }
   }
-  @media (max-width: 700px) {
-    .arcade { grid-template-columns: 1fr; max-width: 440px; }
-  }
-  @media (max-width: 520px) {
-    .index-grid { grid-template-columns: 1fr; }
+  @media (max-width: 460px) {
+    .articles { grid-template-columns: 1fr; }
+    .feature .meta { padding: 22px 20px 24px; }
   }
 </style>
 </head>
@@ -304,123 +227,89 @@
     <section class="hero" style="border-top:none;">
       <img class="pfp" src="images/pfp.jpg" alt="William M. Peaster">
       <h1>Howdy, I'm William Peaster.</h1>
-      <p class="lede">I'm a writer and editor. Since 2017, I've published +2.2k articles and 1.3 million words at Bankless, DeFi Pulse, and beyond.</p>
-      <p class="lede">My specialties are onchain apps of any sort, but particularly EVM apps around AI, art, collectibles, DeFi, gaming, and social.</p>
+      <p class="lede">I'm a writer and editor specializing in onchain apps. Since 2017, I've published +2.2k articles and +1.3 million words at Bankless, DeFi Pulse, and beyond. I make all my own graphics with Midjourney.</p>
       <div class="posts">
         <p>Some of my recent posts:</p>
-        <ul>
-          <li>🤖 <a href="https://www.bankless.com/read/inside-imd-ethereum-s-new-ai-swarm-experiment" target="_blank" rel="noopener">Inside IMD, Ethereum's New AI Swarm Experiment</a></li>
-          <li>🐂 <a href="https://www.bankless.com/read/the-bull-case-for-fake-world-assets" target="_blank" rel="noopener">The Bull Case for Fake World Assets</a></li>
-          <li>😎 <a href="https://x.com/wmpeaster/status/2047488088470179899" target="_blank" rel="noopener">Nouns Is Dead, Long Live Nouns</a></li>
-        </ul>
+        <div class="articles">
+          <a class="article" href="https://www.bankless.com/read/inside-imd-ethereum-s-new-ai-swarm-experiment" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_fcf364d6-310a-48f8-84c2-aa263d1deec4.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_fcf364d6-310a-48f8-84c2-aa263d1deec4.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_fcf364d6-310a-48f8-84c2-aa263d1deec4.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Inside IMD, Ethereum&#x27;s New AI Swarm Experiment</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/inside-tacit-wei-the-app-behind-tacits-breakout" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_d4f93f7b-2e70-4d92-a5ee-3bf87fe1709e-f2bd5bf5b5.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_d4f93f7b-2e70-4d92-a5ee-3bf87fe1709e-f2bd5bf5b5.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_d4f93f7b-2e70-4d92-a5ee-3bf87fe1709e-f2bd5bf5b5.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Inside tacit.wei, the App Behind Tacit&#x27;s Breakout</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/a-field-guide-to-robinhood-chains-hook-economy" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_64c1f6b2-104b-4569-90c4-143336f72e3a-81fee8e551.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_64c1f6b2-104b-4569-90c4-143336f72e3a-81fee8e551.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_64c1f6b2-104b-4569-90c4-143336f72e3a-81fee8e551.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>A Field Guide to Robinhood Chain&#x27;s Hook Economy</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/ethereum-is-shipping-around-itself" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_1c242928-de5e-4a0a-b948-7c8b7f3c8d4a-420b335279.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_1c242928-de5e-4a0a-b948-7c8b7f3c8d4a-420b335279.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_1c242928-de5e-4a0a-b948-7c8b7f3c8d4a-420b335279.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Ethereum Is Shipping Around Itself</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/zcashs-dev-fund-has-a-success-problem" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_77c2c986-2833-4064-bb0c-292a6efde360-daec3deb0b.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_77c2c986-2833-4064-bb0c-292a6efde360-daec3deb0b.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_77c2c986-2833-4064-bb0c-292a6efde360-daec3deb0b.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Zcash&#x27;s Dev Fund Has a Market Success Problem</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/cryptos-new-dividend-metric-to-watch" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/2026-09-03/cryptos-new-dividend-metric-to-watch-featured-image-6a91b27aa6e08b00019ea40f.png?class=medium" srcset="https://cdn.bankless.com/posts/full/2026-09-03/cryptos-new-dividend-metric-to-watch-featured-image-6a91b27aa6e08b00019ea40f.png?class=medium 450w, https://cdn.bankless.com/posts/full/2026-09-03/cryptos-new-dividend-metric-to-watch-featured-image-6a91b27aa6e08b00019ea40f.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Crypto&#x27;s New Dividend Metric to Watch</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/derive-options-vaults-round-two-2" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_bbd482be-57bc-4aac-ac52-d479791dac71-719ae6ecfc.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_bbd482be-57bc-4aac-ac52-d479791dac71-719ae6ecfc.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_bbd482be-57bc-4aac-ac52-d479791dac71-719ae6ecfc.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Options Vaults, Round Two</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/crypto-privacy-expands-to-the-network-layer" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_ea2b12fc-b302-4b06-876e-7a087f212b55-773b4363b6.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_ea2b12fc-b302-4b06-876e-7a087f212b55-773b4363b6.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_ea2b12fc-b302-4b06-876e-7a087f212b55-773b4363b6.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Crypto Privacy Expands to the Network Layer</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/the-logic-behind-starknet-s-l1-question" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_1a5f5161-f533-4447-93a8-38d07c516f76-fec52b3b5a.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_1a5f5161-f533-4447-93a8-38d07c516f76-fec52b3b5a.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_1a5f5161-f533-4447-93a8-38d07c516f76-fec52b3b5a.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>The Logic Behind Starknet&#x27;s L1 Question</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/why-papertrade-wont-let-paper-trade" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_575663ea-b6c8-41a5-9056-6b924230a706-c31c21fb79.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_575663ea-b6c8-41a5-9056-6b924230a706-c31c21fb79.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_575663ea-b6c8-41a5-9056-6b924230a706-c31c21fb79.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Why Papertrade Won&#x27;t Let PAPER Trade</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/derive-v3-wants-to-be-the-engine-of-onchain-options" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/beehiiv/post_aade0d6a-3d5f-4028-a654-ee105b89efdf-93653b7cd6.png?class=medium" srcset="https://cdn.bankless.com/posts/full/beehiiv/post_aade0d6a-3d5f-4028-a654-ee105b89efdf-93653b7cd6.png?class=medium 450w, https://cdn.bankless.com/posts/full/beehiiv/post_aade0d6a-3d5f-4028-a654-ee105b89efdf-93653b7cd6.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>Derive V3 Wants to Be the Engine of Onchain Options</span>
+          </a>
+          <a class="article" href="https://www.bankless.com/read/tcrs-will-rise-again" target="_blank" rel="noopener">
+            <img src="https://cdn.bankless.com/posts/full/2026-08-24/tcrs-will-rise-again-featured-image-6a847d37cd02f20001cdb6cc.png?class=medium" srcset="https://cdn.bankless.com/posts/full/2026-08-24/tcrs-will-rise-again-featured-image-6a847d37cd02f20001cdb6cc.png?class=medium 450w, https://cdn.bankless.com/posts/full/2026-08-24/tcrs-will-rise-again-featured-image-6a847d37cd02f20001cdb6cc.png?class=full 1400w" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 300px" alt="" width="450" height="225" loading="lazy" referrerpolicy="no-referrer">
+            <span>TCRs Will Rise Again</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="personally">
       <h2>Personally...</h2>
-      <p class="blurb">In my free time I'm a creative writer, working primarily on fiction these days. I'm currently finishing up three stories:</p>
-      <div class="stories">
-        <div class="story">
-          <div class="art art-bellstation" role="img" aria-label="The Bell Station featured graphic"></div>
-          <div class="meta">
-            <h3>The Bell Station</h3>
-            <p>Operators at a living monitoring station tend an unknowable signal from the void. Two of them begin to remember a life they shared before through a memory of apple pie. Then, the station starts turning toward something new in the dark.</p>
-          </div>
+      <p class="blurb">In my free time, I tinker with onchain experiments (e.g. <a href="https://github.com/wmpea/fallow" target="_blank" rel="noopener">Fallow</a> and <a href="https://github.com/wmpea/almanac" target="_blank" rel="noopener">Almanac</a>), games (e.g. <a href="games/glyphfall/">Glyphfall</a>), and fiction. My current creative writing project:</p>
+      <article class="feature">
+        <img src="images/thou-unreluctant.jpg" alt="Thou Unreluctant featured graphic: a cat of white light riding a dark canoe across a river of stars" width="1800" height="900">
+        <div class="meta">
+          <h3>Thou Unreluctant</h3>
+          <p class="about">A novel in three parts:</p>
+          <ol class="parts">
+            <li>
+              <span class="mono">Part I</span>
+              <h4>For Magic Eyes Only</h4>
+              <p>Five generals of a Jupiterean order arrive at Mound 6, the empire's last standing position on the western frontier, to destroy the rebels in the marsh. One among them is a traitor.</p>
+            </li>
+            <li>
+              <span class="mono">Part II</span>
+              <h4>The Bell Station</h4>
+              <p>Operators at a living monitoring station tend an unknowable signal from the void. Two of them begin to remember a life they shared before, through a memory of apple pie.</p>
+            </li>
+            <li>
+              <span class="mono">Part III</span>
+              <h4>Beasts of the Field</h4>
+              <p>The station's cat god misfires across the world and lands, by accident, mid-match in the games the gods play for the high seats of the universe. Gods, it turns out, are beasts too.</p>
+            </li>
+          </ol>
         </div>
-        <div class="story">
-          <div class="art art-fmeo" role="img" aria-label="For Magic Eyes Only featured graphic"></div>
-          <div class="meta">
-            <h3>For Magic Eyes Only</h3>
-            <p>Five generals of a Jupiterean order arrive at Mound 6, the last standing imperial position on the western frontier. They are tasked with destroying the rebels in the marsh before them, but one among them is a traitor.</p>
-          </div>
-        </div>
-        <div class="story">
-          <div class="art art-palehorse" role="img" aria-label="A Pale Horse on God's Tongue featured graphic"></div>
-          <div class="meta">
-            <h3>A Pale Horse on God's Tongue</h3>
-            <p>Eco-vigilantes aboard The Shaibya hunt the world's largest refrigerated fishing carrier across lawless international waters. They track their leviathan by the dead albatross it leaves floating in its wake.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="midjourney">
-      <h2>And Midjourney...</h2>
-      <p class="blurb">I make art in Midjourney using custom styles I've curated. Some of my oldies:</p>
-      <div class="strip" aria-hidden="true">
-        <div class="chip sw-glintsomes"></div>
-        <div class="chip sw-conctos"></div>
-        <div class="chip sw-metas"></div>
-        <div class="chip sw-swags"></div>
-        <div class="chip sw-noons"></div>
-        <div class="chip sw-phreaks"></div>
-        <div class="chip sw-froods"></div>
-        <div class="chip sw-coids"></div>
-      </div>
-      <div class="index-grid">
-        <div class="recipe">
-          <div class="swatch swb-glintsomes" role="img" aria-label="Glintsomes style sample"></div>
-          <div class="meta"><span class="mono">Style: Glintsomes</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-conctos" role="img" aria-label="Conctos style sample"></div>
-          <div class="meta"><span class="mono">Style: Conctos</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-metas" role="img" aria-label="Metas style sample"></div>
-          <div class="meta"><span class="mono">Style: Metas</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-swags" role="img" aria-label="Swags style sample"></div>
-          <div class="meta"><span class="mono">Style: Swags</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-noons" role="img" aria-label="Noons style sample"></div>
-          <div class="meta"><span class="mono">Style: Noons</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-phreaks" role="img" aria-label="Phreaks style sample"></div>
-          <div class="meta"><span class="mono">Style: Phreaks</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-froods" role="img" aria-label="Froods style sample"></div>
-          <div class="meta"><span class="mono">Style: Froods</span></div>
-        </div>
-        <div class="recipe">
-          <div class="swatch swb-coids" role="img" aria-label="Coids style sample"></div>
-          <div class="meta"><span class="mono">Style: Coids</span></div>
-        </div>
-      </div>
-    </section>
-    <section id="games">
-      <h2>And Games...</h2>
-      <p class="blurb">I've been experimenting with making HTML games. Here's my arcade so far:</p>
-      <div class="arcade">
-        <a class="game" href="games/bogball/">
-          <img class="shot" src="images/game-bogball.jpg" alt="Bogball gameplay: critters mid-match on a garden dodgeball court, ball in flight" width="960" height="720" loading="lazy">
-          <div class="meta">
-            <h3>Bogball</h3>
-            <p>Three-on-three critter dodgeball, played across a three-round cup.</p>
-            <span class="play mono">play ↗</span>
-          </div>
-        </a>
-        <a class="game" href="games/glyphfall/">
-          <img class="shot" src="images/game-glyphfall.jpg" alt="Glyphfall gameplay: blots bumping each other around the ring-shaped Halo glyph" width="960" height="720" loading="lazy">
-          <div class="meta">
-            <h3>Glyphfall</h3>
-            <p>A bumper battle royale. Knock seven rivals off a crumbling glyph.</p>
-            <span class="play mono">play ↗</span>
-          </div>
-        </a>
-        <a class="game" href="games/torwhirl/">
-          <img class="shot" src="images/game-torwhirl.jpg" alt="Torwhirl gameplay: a glowing ball arcing over a crater rim of red-tipped spires" width="960" height="720" loading="lazy">
-          <div class="meta">
-            <h3>Torwhirl</h3>
-            <p>Spin the cup, launch the ball, and let gravity decide where it settles.</p>
-            <span class="play mono">play ↗</span>
-          </div>
-        </a>
-      </div>
+      </article>
     </section>
   </div>
 </main>
